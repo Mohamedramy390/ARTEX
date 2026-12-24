@@ -1,0 +1,17 @@
+services:
+  artex:
+    volumes:
+      - data:/app/data
+      - keys:/app/keys
+      - skills:/app/skills
+      - ./data/tasks:/app/data/tasks
+      - ./data/egress-audit:/app/data/egress-audit
+    networks:
+      - default
+      - runner-net
+      - capture-net
+      - purpleledger-target
+
+networks:
+  purpleledger-target:
+    external: true
