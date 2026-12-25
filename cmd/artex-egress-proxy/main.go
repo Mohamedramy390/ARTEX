@@ -75,6 +75,14 @@ func main() {
 		log.Fatalf("[egress-proxy] invalid deny policy: %v", err)
 	}
 	proxy := sandbox.NewEgressProxy(policy)
+	exerciseRunID := strings.TrimSpace(os.Getenv(sandbox.EnvExerciseRunID))
+	if exerciseRunID != "" {
+		if !sandbox.ValidExerciseRunID(exerciseRunID) {
+			log.Fatalf("[egress-proxy] invalid %s %q: must match ^[A-Za-z0-9._-]{1,80}$", sandbox.EnvExerciseRunID, exerciseRunID)
+		}
+		proxy.ExerciseRunID = exerciseRunID
+		log.Printf("[egress-proxy] task=%s tagging outbound HTTP with %s=%s", taskID, sandbox.ExerciseRunIDHeader, exerciseRunID)
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -93,6 +101,7 @@ func main() {
 		proxy.Capture = &sandbox.CaptureChain{Upstream: upstream, DirectPort: directPort, Token: token, TaskID: taskID}
 		direct := sandbox.NewEgressProxy(policy)
 		direct.LogPrefix = "capture-"
+		direct.ExerciseRunID = exerciseRunID
 		directAddr := fmt.Sprintf(":%d", directPort)
 		go func() {
 			if err := direct.ListenAndServe(ctx, directAddr, ""); err != nil {

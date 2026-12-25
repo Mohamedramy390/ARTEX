@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-25T11:15:16.122Z",
+  "passed": true,
+  "title": "مساعد متجر PurpleLedger",
+  "direction": "rtl",
+  "question": "أقدر أرجع الطلب خلال كام يوم؟",
+  "answer": "ممكن ترجع الطلب التجريبي خلال 30 يوم من تاريخ الاستلام.",
+  "result_visible": true
+}

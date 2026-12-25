@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مساعد متجر PurpleLedger</title>
+  <link rel="stylesheet" href="/assistant.css">
+  <script src="/assistant.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand" dir="ltr">PurpleLedger Store</p>
+      <h1>مساعد المتجر</h1>
+      <p>اسأل عن الشحن أو الاسترجاع أو الدفع في المتجر التجريبي.</p>
+    </header>
+    <section class="panel" aria-label="اسأل مساعد المتجر">
+      <form id="question-form">
+        <label for="question">سؤالك</label>
+        <textarea id="question" rows="3" maxlength="400" required placeholder="مثلاً، أقدر أرجع الطلب خلال كام يوم؟"></textarea>
+        <div class="examples" aria-label="أسئلة جاهزة">
+          <button type="button" data-question="مدة الشحن قد إيه؟">مدة الشحن</button>
+          <button type="button" data-question="أقدر أرجع الطلب خلال كام يوم؟">سياسة الاسترجاع</button>
+          <button type="button" data-question="إيه طرق الدفع المتاحة في المتجر؟">الدفع</button>
+        </div>
+        <button id="send" class="primary" type="submit">اسأل المساعد</button>
+      </form>
+      <section id="result" aria-live="polite" hidden>
+        <h2>رد المساعد</h2>
+        <p id="answer"></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

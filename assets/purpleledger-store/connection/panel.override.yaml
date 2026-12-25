@@ -1,0 +1,10 @@
+# Copy into the separate ARTEX evaluation directory for use with its launcher.
+services:
+  panel:
+    networks:
+      lab: {}
+      target_link: {}
+networks:
+  target_link:
+    external: true
+    name: purpleledger-artex-link

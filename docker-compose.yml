@@ -95,6 +95,7 @@ services:
       ARTEX_NOTIFY_PRIVATE_ENDPOINTS: ${ARTEX_NOTIFY_PRIVATE_ENDPOINTS:-}
       ARTEX_ADB_ENDPOINTS: ${ARTEX_ADB_ENDPOINTS:-}
       ARTEX_ADB_SERIAL: ${ARTEX_ADB_SERIAL:-}
+      ARTEX_EXERCISE_RUN_ID: ${ARTEX_EXERCISE_RUN_ID:-}
       ARTEX_JWT_KEY_DIR: /app/keys
       # Optional: key for secrets at rest; empty = keys/secret.key (generated at first start).
       ARTEX_SECRET_KEY: ${ARTEX_SECRET_KEY:-}
@@ -215,6 +216,7 @@ services:
       # "off" skips the policy. See docs/SANDBOX.md.
       ARTEX_LANDLOCK: ${ARTEX_LANDLOCK:-enforce}
       ARTEX_EGRESS_NET: ${ARTEX_EGRESS_NET:-egress-net}
+      ARTEX_EXTRA_EGRESS_NETS: ${ARTEX_EXTRA_EGRESS_NETS:-}
       ARTEX_TASK_DNS: ${ARTEX_TASK_DNS:-}
       ARTEX_TASK_EXTRA_HOSTS: ${ARTEX_TASK_EXTRA_HOSTS:-}
       ARTEX_WORKER_KVM: ${ARTEX_WORKER_KVM:-}
@@ -222,6 +224,7 @@ services:
       ARTEX_WORKER_MEMORY_MIB: ${ARTEX_WORKER_MEMORY_MIB:-}
       ARTEX_ADB_ENDPOINTS: ${ARTEX_ADB_ENDPOINTS:-}
       ARTEX_ADB_SERIAL: ${ARTEX_ADB_SERIAL:-}
+      ARTEX_EXERCISE_RUN_ID: ${ARTEX_EXERCISE_RUN_ID:-}
       # Recording proxy on capture-net. While traffic capture is on, each task's
       # egress proxy joins that network, checks a request against the task scope
       # first, then sends it through here to be recorded. Set to an empty value

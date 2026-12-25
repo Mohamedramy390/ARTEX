@@ -1,0 +1,2 @@
+FROM purpleledger-store:lab AS store
+COPY app/ /srv/app/

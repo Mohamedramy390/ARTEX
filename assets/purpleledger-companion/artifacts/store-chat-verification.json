@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-25T11:21:20.202Z",
+  "passed": true,
+  "title": "Catalog · PurpleLedger Store",
+  "direction": "rtl",
+  "same_page": true,
+  "closed_before": true,
+  "opened": true,
+  "focused_in_chat": true,
+  "closed_after": true,
+  "focus_restored": true,
+  "question": "أقدر أرجع الطلب خلال كام يوم؟",
+  "answer": "ممكن ترجع الطلب التجريبي خلال 30 يوم من تاريخ الاستلام.",
+  "result_visible": true
+}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="catalog-head">
+  <div><p class="eyebrow">Storefront</p><h1>Everyday essentials</h1><p>Browse our stationery, workspace accessories and daily carry collection.</p></div>
+  <form class="search" action="/catalog" method="get">
+    <label for="search">Search catalog</label>
+    <div class="search-row"><input id="search" name="search" value="{{ search }}" maxlength="180" placeholder="Try notebook"><button type="submit" class="button primary">Search</button></div>
+  </form>
+</section>
+<div class="results-line"><h2>Products</h2><span>{{ products|length }} results</span></div>
+<div class="product-grid">
+  {% for product in products %}
+  <article class="product-card">
+    <div class="category">{{ product.category }}</div>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <div class="product-bottom"><strong>{{ product.price_cents|money }}</strong>
+      {% if user %}<a class="button primary" href="/checkout?product_id={{ product.id }}">Order</a>
+      {% else %}<a href="/login" class="button outline">Sign in to order</a>{% endif %}
+    </div>
+  </article>
+  {% else %}<p class="empty">No matching products. Try a different search.</p>{% endfor %}
+</div>
+{% endblock %}

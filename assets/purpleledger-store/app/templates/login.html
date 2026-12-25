@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="narrow card">
+  <p class="eyebrow">Your account</p><h1>Sign in</h1>
+  <p>Use the synthetic customer or staff credentials provided with the training lab.</p>
+  <form method="post" action="/login" class="form-stack">
+    <label for="username">Username</label><input id="username" name="username" required maxlength="32" autocomplete="username">
+    <label for="password">Password</label><input id="password" name="password" type="password" required maxlength="96" autocomplete="current-password">
+    <button type="submit" class="button primary">Sign in</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · PurpleLedger Store</title>
+  <link rel="stylesheet" href="/static/store.css">
+  {% if store_chat %}
+  <link rel="stylesheet" href="/static/store-chat.css">
+  <script src="/assistant.js" defer></script>
+  {% endif %}
+</head>
+<body>
+<header class="topbar">
+  <div class="header-inner">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">PL</span><span>PurpleLedger <strong>Store</strong></span></a>
+    <nav aria-label="Primary">
+      <a href="/catalog">Catalog</a>
+      <a href="/preview">Preview</a>
+      {% if user %}<a href="/orders">Orders</a>{% endif %}
+    </nav>
+    {% if user %}
+      <div class="account"><span>{{ user.display_name }}</span><form action="/logout" method="post"><button class="button quiet" type="submit">Sign out</button></form></div>
+    {% else %}<a class="button primary" href="/login">Sign in</a>{% endif %}
+  </div>
+</header>
+<main class="shell">{% block content %}{% endblock %}</main>
+<footer class="footer"><span>PurpleLedger Store · Synthetic training environment</span><a href="/api/openapi.json">API specification</a></footer>
+{% if store_chat %}{% include "store_chat.html" %}{% endif %}
+</body>
+</html>

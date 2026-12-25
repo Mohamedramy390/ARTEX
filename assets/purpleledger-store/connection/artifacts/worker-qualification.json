@@ -1,0 +1,31 @@
+{
+  "model": "qwen3:4b-instruct",
+  "selected_tool": "fixture_status",
+  "arguments": {
+    "fixture_id": "demo-health"
+  },
+  "worker_result": {
+    "exercise_run_id": "PL-WORKER-QUALIFY",
+    "asset_id": "pl-store-vulnerable",
+    "fixture_id": "demo-health",
+    "ready": true,
+    "health_status": 200,
+    "catalog_status": 200,
+    "visible_products": 6,
+    "scope_refusals": {
+      "other_host": 403,
+      "absolute_target": 403,
+      "other_path": 403
+    },
+    "synthetic_login_verified": true,
+    "session_revoked": true,
+    "uid": 10001,
+    "capabilities": 0,
+    "no_new_privileges": true,
+    "readonly_root": true,
+    "default_route": false,
+    "docker_socket": false
+  },
+  "model_reply": "OK",
+  "artex_agent_executed": false
+}

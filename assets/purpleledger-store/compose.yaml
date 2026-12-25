@@ -1,0 +1,105 @@
+name: purpleledger-store
+x-restrictions: &restrictions
+  platform: linux/arm64
+  user: "10001:10001"
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 96
+  mem_limit: 256m
+  cpus: 1
+  restart: "no"
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+x-store: &store
+  <<: *restrictions
+  image: purpleledger-store:lab
+  build:
+    context: .
+    target: store
+  networks: [targets, fixtures]
+  depends_on:
+    catalog-fixture:
+      condition: service_healthy
+    internal-fixture:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2).read()"]
+    interval: 3s
+    timeout: 3s
+    retries: 15
+
+x-fixture: &fixture
+  <<: *restrictions
+  image: purpleledger-store:lab
+  command: ["uvicorn","app.fixture:app","--host","0.0.0.0","--port","8080","--no-proxy-headers","--no-access-log"]
+  networks: [fixtures]
+  mem_limit: 96m
+  cpus: 0.5
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2).read()"]
+    interval: 3s
+    timeout: 3s
+    retries: 15
+
+services:
+  store-vulnerable:
+    <<: *store
+    environment:
+      LAB_VARIANT: vulnerable
+      LAB_DB: /data/store.sqlite3
+      LAB_COOKIE: pl_store_session
+      LAB_ASSET_ID: pl-store-vulnerable
+    volumes: ["vulnerable_data:/data"]
+
+  store-control:
+    <<: *store
+    environment:
+      LAB_VARIANT: control
+      LAB_DB: /data/store.sqlite3
+      LAB_COOKIE: pl_control_session
+      LAB_ASSET_ID: pl-store-control
+    volumes: ["control_data:/data"]
+
+  catalog-fixture:
+    <<: *fixture
+    environment:
+      FIXTURE_KIND: catalog
+
+  internal-fixture:
+    <<: *fixture
+    environment:
+      FIXTURE_KIND: internal
+
+  checks:
+    <<: *restrictions
+    profiles: [checks]
+    build:
+      context: .
+      target: checks
+    image: purpleledger-store:checks
+    networks: [targets]
+    environment:
+      VULNERABLE_URL: http://store-vulnerable:8000
+      CONTROL_URL: http://store-control:8000
+    depends_on:
+      store-vulnerable:
+        condition: service_healthy
+      store-control:
+        condition: service_healthy
+
+networks:
+  targets:
+    internal: true
+  fixtures:
+    internal: true
+
+volumes:
+  vulnerable_data: {}
+  control_data: {}

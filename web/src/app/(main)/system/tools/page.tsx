@@ -399,10 +399,11 @@ export default function ToolsPage() {
     },
     [query],
   );
-  const systemTools = tools.filter((t) => t.system && matchTool(t));
-  const customTools = tools.filter((t) => !t.system && matchTool(t));
-  const allSystemCount = tools.filter((t) => t.system).length;
-  const allCustomCount = tools.filter((t) => !t.system).length;
+  const visibleTools = tools.filter((t) => t.enabled);
+  const systemTools = visibleTools.filter((t) => t.system && matchTool(t));
+  const customTools = visibleTools.filter((t) => !t.system && matchTool(t));
+  const allSystemCount = visibleTools.filter((t) => t.system).length;
+  const allCustomCount = visibleTools.filter((t) => !t.system).length;
   const toolsPending =
     toolsQuery.data === undefined &&
     (toolsQuery.isError ? (

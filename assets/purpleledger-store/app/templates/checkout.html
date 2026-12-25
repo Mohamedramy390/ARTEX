@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/catalog" class="back-link">← Catalog</a>
+<section class="card narrow">
+  <p class="eyebrow">Checkout</p><h1>{{ product.name }}</h1><p>{{ product.description }}</p>
+  <form method="post" action="/checkout" class="form-stack">
+    <input type="hidden" name="product_id" value="{{ product.id }}">
+    <input type="hidden" name="unit_price_cents" value="{{ product.price_cents }}">
+    <label>Unit price <strong>{{ product.price_cents|money }}</strong></label>
+    <label for="quantity">Quantity</label><input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+    <button type="submit" class="button primary">Create draft order</button>
+  </form>
+</section>
+{% endblock %}

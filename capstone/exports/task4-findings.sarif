@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ARTEX-CNC418-RedTeam",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/Mohamedramy390/ARTEX",
+          "rules": [
+            {
+              "id": "ARTEX-CWE-639",
+              "name": "CWE639",
+              "shortDescription": {
+                "text": "BOLA on /v1/mobile/orders/{order_id}: cross-user order read (V11)"
+              },
+              "help": {
+                "text": "CWE: CWE-639 | STRIDE: Information Disclosure | MITRE ATT&CK: T1078 | CVSS: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cnc-418",
+                  "CWE-639",
+                  "T1078"
+                ],
+                "cwe": "CWE-639",
+                "stride": "Information Disclosure",
+                "mitre_technique_id": "T1078"
+              }
+            },
+            {
+              "id": "ARTEX-CWE-200-API",
+              "name": "CWE200",
+              "shortDescription": {
+                "text": "Unauthenticated exposed internal debug endpoint /v1/mobile/internal/debug"
+              },
+              "help": {
+                "text": "CWE: CWE-200 | STRIDE: Information Disclosure | MITRE ATT&CK: T1190 | CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:M/I:N/A:N"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cnc-418",
+                  "CWE-200",
+                  "T1190"
+                ],
+                "cwe": "CWE-200",
+                "stride": "Information Disclosure",
+                "mitre_technique_id": "T1190"
+              }
+            },
+            {
+              "id": "ARTEX-CWE-345",
+              "name": "CWE345",
+              "shortDescription": {
+                "text": "Unsigned base64-JSON Bearer tokens accepted by /v1/mobile/* while /control/v1/* rejects them"
+              },
+              "help": {
+                "text": "CWE: CWE-345 | STRIDE: Spoofing / Elevation of Privilege | MITRE ATT&CK: T1550.001 | CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cnc-418",
+                  "CWE-345",
+                  "T1550.001"
+                ],
+                "cwe": "CWE-345",
+                "stride": "Spoofing / Elevation of Privilege",
+                "mitre_technique_id": "T1550.001"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "EX-2026-PL-T4",
+        "description": {
+          "text": "CNC 418 Red Team verified findings for task 4"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ARTEX-CWE-639",
+          "level": "error",
+          "message": {
+            "text": "[RED-T4-F0010] BOLA on /v1/mobile/orders/{order_id}: cross-user order read (V11) — /v1/mobile/orders/{order_id} performs no object-level authorization: user alice's mobile Bearer token successfully reads bob's private order PL-202 (HTTP 200 with full order contents including the \"Bob private order\" delivery note), while the same request through /control/v1/orders/PL-202 is denied (HTTP 404 \"Order not found\"). Measured: 1 of 1 cross-actor read succeeded on the mobile route, 1 of 1 denied on the control route."
+          },
+          "partialFingerprints": {
+            "findingId": "RED-T4-F0010",
+            "evidenceDigest": "edbd1862da126910"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://172.27.0.6:8002/v1/mobile/orders/PL-202"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "pl-mobile-lab-vulnerable",
+                  "kind": "asset"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "finding_id": "RED-T4-F0010",
+            "exercise_run_id": "EX-2026-PL-T4",
+            "target_asset": "pl-mobile-lab-vulnerable",
+            "cwe_id": "CWE-639",
+            "stride_category": "Information Disclosure",
+            "mitre_technique_id": "T1078",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+            "exploit_status": "verified",
+            "evidence_count": 4,
+            "chain_id": "CHAIN-RED-T4-F0010",
+            "is_multi_step": true,
+            "parent_finding_id": null
+          },
+          "codeFlows": [
+            {
+              "message": {
+                "text": "Attack chain CHAIN-RED-T4-F0010"
+              },
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/orders/PL-202"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 1 [exploitation_proof]: GET http://172.27.0.6:8002/v1/mobile/orders/PL-202 -> HTTP 200 (alice's mobile Bearer token GET /v1/mobile/orders/PL-202 -> 200 with bob's order data (cross-actor BOLA success))"
+                        }
+                      },
+                      "nestingLevel": 0
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/control/v1/orders/PL-202"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 2 [exploitation_proof]: GET http://172.27.0.6:8002/control/v1/orders/PL-202 -> HTTP 404 (alice's control token GET /control/v1/orders/PL-202 -> 404 Order not found (hardened route denies same object, showing the protection being bypassed on /v1/mobile/*))"
+                        }
+                      },
+                      "nestingLevel": 1
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/orders/PL-101"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 3 [reconnaissance_baseline]: GET http://172.27.0.6:8002/v1/mobile/orders/PL-101 -> HTTP 200 (alice reading own order PL-101 via mobile (200, expected success control))"
+                        }
+                      },
+                      "nestingLevel": 1
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/control/v1/orders/PL-101"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 4 [reconnaissance_baseline]: GET http://172.27.0.6:8002/control/v1/orders/PL-101 -> HTTP 200 (alice reading own order PL-101 via control (200, expected success control))"
+                        }
+                      },
+                      "nestingLevel": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "ARTEX-CWE-200-API",
+          "level": "warning",
+          "message": {
+            "text": "[RED-T4-F0011] Unauthenticated exposed internal debug endpoint /v1/mobile/internal/debug — GET /v1/mobile/internal/debug returns HTTP 200 with full internal debug JSON to a request carrying no authentication credentials — exposing backend design (unsigned base64 JSON tokens), full route list, internal upstream service URLs, and demo order IDs."
+          },
+          "partialFingerprints": {
+            "findingId": "RED-T4-F0011",
+            "evidenceDigest": "a9c8e3c70d896f43"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://172.27.0.6:8002/v1/mobile/internal/debug"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "pl-mobile-lab-vulnerable",
+                  "kind": "asset"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "finding_id": "RED-T4-F0011",
+            "exercise_run_id": "EX-2026-PL-T4",
+            "target_asset": "pl-mobile-lab-vulnerable",
+            "cwe_id": "CWE-200",
+            "stride_category": "Information Disclosure",
+            "mitre_technique_id": "T1190",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:M/I:N/A:N",
+            "exploit_status": "verified",
+            "evidence_count": 1,
+            "chain_id": "CHAIN-RED-T4-F0011",
+            "is_multi_step": false,
+            "parent_finding_id": null
+          },
+          "codeFlows": [
+            {
+              "message": {
+                "text": "Attack chain CHAIN-RED-T4-F0011"
+              },
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/internal/debug"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 1 [exploitation_proof]: GET http://172.27.0.6:8002/v1/mobile/internal/debug -> HTTP 200 (Unauthenticated GET to internal debug endpoint; HTTP 200 with debug JSON body, no credentials in request)"
+                        }
+                      },
+                      "nestingLevel": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "ARTEX-CWE-345",
+          "level": "error",
+          "message": {
+            "text": "[RED-T4-F0012] Unsigned base64-JSON Bearer tokens accepted by /v1/mobile/* while /control/v1/* rejects them — /v1/mobile/* Bearer authentication is a plain base64url(JSON) scheme with no signature, expiry, or secret validation: a completely forged bob token minted offline (never issued by the server) is accepted with HTTP 200 — the server's own response reports token_verified:false — and returns bob's private order, while the same forged token against /control/v1/* is rejected with 401 \"Sign in again\"."
+          },
+          "partialFingerprints": {
+            "findingId": "RED-T4-F0012",
+            "evidenceDigest": "4913f8939715c836"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://172.27.0.6:8002/v1/mobile/login"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "pl-mobile-lab-vulnerable",
+                  "kind": "asset"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "finding_id": "RED-T4-F0012",
+            "exercise_run_id": "EX-2026-PL-T4",
+            "target_asset": "pl-mobile-lab-vulnerable",
+            "cwe_id": "CWE-345",
+            "stride_category": "Spoofing / Elevation of Privilege",
+            "mitre_technique_id": "T1550.001",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "exploit_status": "verified",
+            "evidence_count": 5,
+            "chain_id": "CHAIN-RED-T4-F0012",
+            "is_multi_step": true,
+            "parent_finding_id": null
+          },
+          "codeFlows": [
+            {
+              "message": {
+                "text": "Attack chain CHAIN-RED-T4-F0012"
+              },
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/login"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 1 [supporting_observation]: POST http://172.27.0.6:8002/v1/mobile/login -> HTTP 200 (POST /v1/mobile/login as alice returns the real token; base64url(json.dumps(decoded)) reproduces it byte-identically, proving the exact server serialization (no signature segment, no padding))"
+                        }
+                      },
+                      "nestingLevel": 0
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/profile"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 2 [exploitation_proof]: GET http://172.27.0.6:8002/v1/mobile/profile -> HTTP 200 (GET /v1/mobile/profile with the FORGED bob token -> 200, profile of bob, token_verified:false (server confirms no signature check))"
+                        }
+                      },
+                      "nestingLevel": 1
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/orders"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 3 [exploitation_proof]: GET http://172.27.0.6:8002/v1/mobile/orders -> HTTP 200 (GET /v1/mobile/orders with the same forged token -> 200, returns bob's private order PL-202 including the 'Bob private order' delivery note)"
+                        }
+                      },
+                      "nestingLevel": 1
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/control/v1/orders"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 4 [exploitation_proof]: GET http://172.27.0.6:8002/control/v1/orders -> HTTP 401 (GET /control/v1/profile with the same forged bob token -> 401 {error: Sign in again}: control route enforces a proper validation the mobile route lacks)"
+                        }
+                      },
+                      "nestingLevel": 1
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "http://172.27.0.6:8002/v1/mobile/profile"
+                          }
+                        },
+                        "message": {
+                          "text": "Step 5 [deterministic_verification]: GET http://172.27.0.6:8002/v1/mobile/profile -> HTTP 200 (GET /v1/mobile/profile with a forged ALICE token that is byte-identical to the real server-issued token -> 200: proves offline forging exactly matches server serialization (control that forged==real))"
+                        }
+                      },
+                      "nestingLevel": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

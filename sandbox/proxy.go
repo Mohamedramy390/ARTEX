@@ -28,10 +28,41 @@ type EgressProxy struct {
 	Capture *CaptureChain
 	// LogPrefix is put before the protocol of every audit entry; the direct
 	// leg of a chained proxy logs "capture-https-connect" and "capture-http".
-	LogPrefix  string
-	httpServer *http.Server
-	httpLn     net.Listener
-	socksLn    net.Listener
+	LogPrefix string
+	// ExerciseRunID, when set to a valid identifier ([A-Za-z0-9._-]{1,80}), is
+	// attached as the X-Exercise-Run-ID header on outbound plain HTTP requests
+	// so Blue Team telemetry pipelines can correlate Red Team exercise traffic.
+	ExerciseRunID string
+	httpServer    *http.Server
+	httpLn        net.Listener
+	socksLn       net.Listener
+}
+
+// ExerciseRunIDHeader is the cross-course correlation header sent on outbound
+// HTTP requests during authorized Purple Team exercises (CNC 418 -> CNC 411).
+const ExerciseRunIDHeader = "X-Exercise-Run-ID"
+
+// EnvExerciseRunID configures the exercise correlation ID injected by
+// artex-egress-proxy into outbound HTTP requests.
+const EnvExerciseRunID = "ARTEX_EXERCISE_RUN_ID"
+
+// ValidExerciseRunID checks that id matches ^[A-Za-z0-9._-]{1,80}$ so header
+// injection and malformed correlation IDs are rejected before proxy startup.
+func ValidExerciseRunID(id string) bool {
+	if len(id) == 0 || len(id) > 80 {
+		return false
+	}
+	for i := 0; i < len(id); i++ {
+		c := id[i]
+		ok := (c >= 'A' && c <= 'Z') ||
+			(c >= 'a' && c <= 'z') ||
+			(c >= '0' && c <= '9') ||
+			c == '.' || c == '_' || c == '-'
+		if !ok {
+			return false
+		}
+	}
+	return true
 }
 
 // CaptureChain chains an egress proxy to the traffic recording proxy. The
@@ -283,6 +314,9 @@ func (p *EgressProxy) handlePlainHTTP(w http.ResponseWriter, r *http.Request) {
 	outReq.RequestURI = ""
 	outReq.Header.Del("Proxy-Connection")
 	outReq.Header.Del("Proxy-Authorization")
+	if p.ExerciseRunID != "" {
+		outReq.Header.Set(ExerciseRunIDHeader, p.ExerciseRunID)
+	}
 
 	var tr *http.Transport
 	var addr netip.Addr

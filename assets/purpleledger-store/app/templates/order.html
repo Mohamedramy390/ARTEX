@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/orders" class="back-link">← Orders</a>
+<section class="card narrow">
+  <p class="eyebrow">Order details</p><h1>Order #{{ order.id }}</h1>
+  <div class="details">
+    <span>Customer</span><strong>{{ order.owner }}</strong>
+    <span>Product</span><strong>{{ order.product_name }}</strong>
+    <span>Quantity</span><strong>{{ order.quantity }}</strong>
+    <span>Unit price</span><strong>{{ order.unit_price_cents|money }}</strong>
+    <span>Total</span><strong>{{ order.total_cents|money }}</strong>
+    <span>Status</span><span class="status {{ order.status }}">{{ order.status|capitalize }}</span>
+  </div>
+  {% if order.owner == user.username or user.role == 'staff' %}
+    {% if order.status != 'completed' %}
+      <form method="post" action="/orders/{{ order.id }}/transition" class="form-stack">
+        <label for="status">Next status</label>
+        <select id="status" name="status">
+          <option value="confirmed"{% if order.status == 'confirmed' %} disabled{% endif %}>Confirm order</option>
+          <option value="completed"{% if order.status == 'draft' %} disabled{% endif %}>Complete order</option>
+        </select>
+        <button class="button primary" type="submit">Update order</button>
+      </form>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

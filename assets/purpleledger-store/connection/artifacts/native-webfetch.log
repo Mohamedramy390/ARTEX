@@ -1,0 +1,60 @@
+ Image purpleledger-artex-webfetch-check:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 721B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Evaluation.Dockerfile
+#2 transferring dockerfile: 1.20kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
+#3 DONE 1.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 593B done
+#4 DONE 0.0s
+
+#5 [godeps 1/5] FROM docker.io/library/golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
+#5 resolve docker.io/library/golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 120.00kB 0.1s done
+#6 DONE 0.1s
+
+#7 [godeps 2/5] WORKDIR /src
+#7 CACHED
+
+#8 [godeps 3/5] COPY go.mod go.sum ./
+#8 CACHED
+
+#9 [godeps 4/5] RUN go mod download && go mod verify
+#9 CACHED
+
+#10 [godeps 5/5] COPY . .
+#10 CACHED
+
+#11 [compiled 1/1] RUN --network=none go build -mod=readonly -o /tmp/control ./cmd/artex
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:f0d0e10052014b93e153429e6d8abfc2a19b3096eaa76546605c374c613d8a06 done
+#12 exporting config sha256:cda83183a64a9a2fc2bd1a47156677f615f3cf61ed4a46e32ee35ea73563a320 done
+#12 exporting attestation manifest sha256:c264fa7295daa16c5b28d94b5f88f4e0f928afd3b8f84c6363b5fa118984ef15 done
+#12 exporting manifest list sha256:9aa6f94b2bcd9db72a73deb41cea1316675501acfda62c9b59de43904efa3f29 done
+#12 naming to docker.io/library/purpleledger-artex-webfetch-check:local done
+#12 unpacking to docker.io/library/purpleledger-artex-webfetch-check:local
+#12 unpacking to docker.io/library/purpleledger-artex-webfetch-check:local 3.7s done
+#12 DONE 3.8s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image purpleledger-artex-webfetch-check:local Built 
+ Container purpleledger-target-link-webfetch-check-run-adfe836dff3f Creating 
+ Container purpleledger-target-link-webfetch-check-run-adfe836dff3f Created 
+=== RUN   TestPurpleLedgerTargetLink
+    purpleledger_link_test.go:49: native WebFetch: private host-only scope blocked; exact scope allowed benign health read; disallowed hostname blocked
+--- PASS: TestPurpleLedgerTargetLink (0.01s)
+PASS
+ok  	github.com/Autumn-27/artex/agent	0.035s

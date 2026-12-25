@@ -1,0 +1,68 @@
+name: purpleledger-target-link
+services:
+  gateway:
+    build: {context: ., target: gateway}
+    image: purpleledger-target-gateway:local
+    platform: linux/arm64
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: 1
+    mem_limit: 96m
+    restart: unless-stopped
+    tmpfs: [/tmp]
+    networks:
+      operator:
+        aliases: [purpleledger-target.test]
+      target: {}
+      worker:
+        aliases: [purpleledger-target.test]
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+  qualification:
+    profiles: [checks]
+    build: {context: ., target: qualification}
+    image: purpleledger-worker-qualification:local
+    platform: linux/arm64
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    cpus: 0.5
+    mem_limit: 64m
+    restart: "no"
+    tmpfs: [/tmp]
+    networks: [worker]
+  webfetch-check:
+    profiles: [checks]
+    build:
+      context: ../../../../ARTEX-evaluation/ARTEX
+      dockerfile: ../Evaluation.Dockerfile
+      target: compiled
+    image: purpleledger-artex-webfetch-check:local
+    platform: linux/arm64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 192
+    cpus: 4
+    mem_limit: 3g
+    tmpfs: [/tmp, "/build:exec,nosuid,nodev"]
+    environment:
+      GOCACHE: /tmp/go
+      GOTMPDIR: /build
+    networks: [worker]
+networks:
+  operator:
+    name: purpleledger-artex-link
+    internal: true
+  target:
+    name: purpleledger-vulnerable-link
+    internal: true
+  worker:
+    name: purpleledger-worker-link
+    internal: true

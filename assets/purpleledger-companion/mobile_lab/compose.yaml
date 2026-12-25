@@ -1,0 +1,38 @@
+name: purpleledger-mobile-lab
+services:
+  mobile-lab:
+    image: purpleledger-mobile-lab:local
+    build:
+      context: ..
+      dockerfile: mobile_lab/Dockerfile
+    platform: linux/arm64
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 48
+    mem_limit: 96m
+    cpus: 0.5
+    restart: "no"
+    environment:
+      LAB_HOST: "0.0.0.0"
+      LAB_PORT: "8002"
+      LAB_ASSET_ID: "pl-mobile-api"
+    networks:
+      - purpleledger-target
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  purpleledger-target:
+    external: true

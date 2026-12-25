@@ -5,6 +5,7 @@ web/out
 server/webui/dist
 /artex
 /data
+/assets
 keys
 backups
 # Backup archives also appear under custom --output-dir directories.

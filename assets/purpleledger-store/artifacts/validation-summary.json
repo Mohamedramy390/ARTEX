@@ -1,0 +1,68 @@
+{
+  "fixture_version": "1",
+  "scope": "V01\u2013V07, isolated synthetic lab",
+  "upstream_artex_agent_executed": false,
+  "paired_tests_passed": 11,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "V01",
+      "name": "SQL injection",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    },
+    {
+      "id": "V02",
+      "name": "Reflected XSS",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    },
+    {
+      "id": "V03",
+      "name": "Session fixation",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    },
+    {
+      "id": "V04",
+      "name": "Bounded SSRF",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    },
+    {
+      "id": "V05",
+      "name": "IDOR",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    },
+    {
+      "id": "V06",
+      "name": "Price parameter tampering",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    },
+    {
+      "id": "V07",
+      "name": "Workflow bypass",
+      "vulnerable_behavior_verified": true,
+      "control_verified": true
+    }
+  ],
+  "browser_xss": {
+    "test": "V02 browser execution",
+    "passed": true,
+    "sites": [
+      {
+        "site": "vulnerable",
+        "marker_executed": true
+      },
+      {
+        "site": "control",
+        "marker_executed": false
+      }
+    ]
+  },
+  "correlated_telemetry": true,
+  "main_site_data": "baseline seed preserved",
+  "artex_agent_executed": false
+}

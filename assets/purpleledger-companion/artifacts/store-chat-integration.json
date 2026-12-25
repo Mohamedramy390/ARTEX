@@ -1,0 +1,10 @@
+{
+  "store_origin": "http://127.0.0.1:8813",
+  "same_compose_project": true,
+  "assistant_separate_container": true,
+  "assistant_network_disabled": true,
+  "no_container_ports_published": true,
+  "catalog_products": 6,
+  "demo_sign_in_passed": true,
+  "demo_sign_out_passed": true
+}

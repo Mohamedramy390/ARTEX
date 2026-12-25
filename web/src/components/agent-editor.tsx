@@ -356,7 +356,6 @@ function AgentEditorTabs({ agentKey, onSaved }: { agentKey: string; onSaved?: ()
       <TabsList className="mx-4 mt-2 w-fit">
         <TabsTrigger value="prompt">{t("Config & Prompt")}</TabsTrigger>
         <TabsTrigger value="wrapup">{t("Wrap-up Prompt")}</TabsTrigger>
-        <TabsTrigger value="mcp">MCP</TabsTrigger>
         <TabsTrigger value="skill">{t("Skill")}</TabsTrigger>
         <TabsTrigger value="tools">{t("Tools")}</TabsTrigger>
         {isCustom && <TabsTrigger value="triggers">{t("Triggers")}</TabsTrigger>}
@@ -887,7 +886,7 @@ function AgentEditorTabs({ agentKey, onSaved }: { agentKey: string; onSaved?: ()
       <TabsContent value="tools" className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
         <p className="text-muted-foreground mb-3 text-xs">{t("Check the built-in tools bound to this Agent.")}</p>
         <div className="grid gap-2">
-          {tools.map((tool) => {
+          {tools.filter((tool) => tool.enabled).map((tool) => {
             const isTraffic = TRAFFIC_TOOL_KEYS.has(tool.key);
             const gated = isTraffic && !captureOn; // traffic tools need traffic capture on
             return (

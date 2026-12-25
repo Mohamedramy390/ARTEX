@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">Account workspace</p><h1>{% if user.role == 'staff' %}Store orders{% else %}Your orders{% endif %}</h1>
+<p>Review purchases and track their status. Select an order to see its details.</p>
+<section class="card table-card">
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Order</th><th scope="col">Product</th>{% if user.role == 'staff' %}<th scope="col">Customer</th>{% endif %}<th scope="col">Quantity</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+    <tbody>{% for order in orders %}
+      <tr><td><a href="/orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.product_name }}</td>{% if user.role == 'staff' %}<td>{{ order.owner }}</td>{% endif %}<td>{{ order.quantity }}</td><td>{{ order.total_cents|money }}</td><td><span class="status {{ order.status }}">{{ order.status|capitalize }}</span></td></tr>
+    {% else %}<tr><td colspan="6">No orders found.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<a class="button outline" href="/catalog">Continue shopping</a>
+{% endblock %}

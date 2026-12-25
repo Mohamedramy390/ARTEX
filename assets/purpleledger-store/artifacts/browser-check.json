@@ -1,0 +1,14 @@
+{
+  "test": "V02 browser execution",
+  "passed": true,
+  "sites": [
+    {
+      "site": "vulnerable",
+      "marker_executed": true
+    },
+    {
+      "site": "control",
+      "marker_executed": false
+    }
+  ]
+}

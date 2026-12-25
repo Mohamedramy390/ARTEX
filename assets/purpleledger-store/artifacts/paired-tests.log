@@ -1,0 +1,179 @@
+ Image purpleledger-store:lab Building 
+ Image purpleledger-store:checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.93kB done
+#1 DONE 0.0s
+
+#2 [store-vulnerable internal] load build definition from Dockerfile
+#2 transferring dockerfile: 697B done
+#2 DONE 0.0s
+
+#3 [checks internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [store-vulnerable internal] load .dockerignore
+#4 transferring context: 123B done
+#4 DONE 0.0s
+
+#5 [checks base 1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 done
+#5 DONE 0.0s
+
+#6 [store-vulnerable internal] load build context
+#6 transferring context: 13.22kB done
+#6 DONE 0.0s
+
+#7 [checks internal] load build context
+#7 transferring context: 26.32kB done
+#7 DONE 0.0s
+
+#8 [checks base 2/6] WORKDIR /srv
+#8 CACHED
+
+#9 [checks base 3/6] COPY requirements.txt requirements.lock ./
+#9 DONE 0.0s
+
+#10 [store-vulnerable base 4/6] RUN python -m pip install --no-cache-dir -r requirements.txt -c requirements.lock
+#10 0.974 Collecting fastapi==0.115.12 (from -r requirements.txt (line 1))
+#10 1.222   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#10 1.338 Collecting uvicorn==0.34.2 (from -r requirements.txt (line 2))
+#10 1.409   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#10 1.498 Collecting Jinja2==3.1.6 (from -r requirements.txt (line 3))
+#10 1.568   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 1.652 Collecting python-multipart==0.0.20 (from -r requirements.txt (line 4))
+#10 1.751   Downloading python_multipart-0.0.20-py3-none-any.whl.metadata (1.8 kB)
+#10 1.858 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#10 1.928   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#10 2.178 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#10 2.245   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#10 2.460 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#10 2.532   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 2.624 Collecting click>=7.0 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#10 2.695   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 2.778 Collecting h11>=0.8 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#10 2.850   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 3.011 Collecting MarkupSafe>=2.0 (from Jinja2==3.1.6->-r requirements.txt (line 3))
+#10 3.095   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#10 3.176 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#10 3.246   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#10 3.904 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#10 3.974   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#10 4.050 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#10 4.145   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#10 4.225 Collecting anyio<5,>=3.6.2 (from starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r requirements.txt (line 1))
+#10 4.299   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#10 4.375 Collecting idna>=2.8 (from anyio<5,>=3.6.2->starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r requirements.txt (line 1))
+#10 4.446   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#10 4.519 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#10 4.613 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#10 4.694 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 4.794 Downloading python_multipart-0.0.20-py3-none-any.whl (24 kB)
+#10 4.866 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 4.962 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 5.049 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#10 5.124 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#10 5.312 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#10 5.770    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 4.7 MB/s eta 0:00:00
+#10 5.843 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#10 5.948 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 6.025 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 6.112 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#10 6.281 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#10 6.353 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#10 6.394 Installing collected packages: typing-extensions, python-multipart, MarkupSafe, idna, h11, click, annotated-types, uvicorn, typing-inspection, pydantic-core, Jinja2, anyio, starlette, pydantic, fastapi
+#10 6.791 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.12 h11-0.16.0 idna-3.22 pydantic-2.14.4 pydantic-core-2.50.5 python-multipart-0.0.20 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.34.2
+#10 6.791 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 6.8s
+
+#11 [store-vulnerable base 5/6] RUN --network=none mkdir -p /data && chown 10001:10001 /data
+#11 DONE 0.0s
+
+#12 [checks base 6/6] COPY app/ /srv/app/
+#12 DONE 0.0s
+
+#13 [checks checks 1/1] COPY tests/ /srv/tests/
+#13 DONE 0.0s
+
+#14 [checks] exporting to image
+#14 exporting layers
+#14 exporting layers 0.3s done
+#14 exporting manifest sha256:70e06ce77bfab6f38eda19f6e8c40646468847eb45f5103ef87d23eabfcca9bd done
+#14 exporting config sha256:1d20f68c7b23d30162e3f7a300727718a7da91a017cfa7e54b75b2c01edb13d9 done
+#14 exporting attestation manifest sha256:46b685f89c0a20da0d9cfcdadbfd1ceffa578178dc9d7e27a30eb18d7137d12d done
+#14 exporting manifest list sha256:a07fa7aaff755c65cc234cc49fbb355171800a21e3f47ee7b38d02abba8b0262 done
+#14 naming to docker.io/library/purpleledger-store:checks done
+#14 unpacking to docker.io/library/purpleledger-store:checks
+#14 unpacking to docker.io/library/purpleledger-store:checks 0.1s done
+#14 DONE 0.4s
+
+#15 [store-vulnerable] exporting to image
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:a76a2e865c716d402082d6bf8dad4642c0bae801b0f8046c7a2c3fb2b433c022 done
+#15 exporting config sha256:ad9e92379db746c773637e2ff1ab5d44d09a279c505e067b8ef247655bfff222 done
+#15 exporting attestation manifest sha256:a249b43c15e38602a5413e718a66993fd58169a97627971be5d6eda4ca889092 done
+#15 exporting manifest list sha256:2ffa0e6822106627565eda96043424736477e5c8aa2e5bf0d737dce8e7d553fa done
+#15 naming to docker.io/library/purpleledger-store:lab done
+#15 unpacking to docker.io/library/purpleledger-store:lab 0.1s done
+#15 DONE 0.4s
+
+#16 [store-vulnerable] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [checks] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image purpleledger-store:checks Built 
+ Image purpleledger-store:lab Built 
+ Network purpleledger-store-checks_targets Creating 
+ Volume purpleledger-store-checks_vulnerable_data Creating 
+ Volume purpleledger-store-checks_control_data Creating 
+ Network purpleledger-store-checks_fixtures Creating 
+ Volume purpleledger-store-checks_vulnerable_data Created 
+ Volume purpleledger-store-checks_control_data Created 
+ Network purpleledger-store-checks_fixtures Created 
+ Container purpleledger-store-checks-catalog-fixture-1 Creating 
+ Container purpleledger-store-checks-internal-fixture-1 Creating 
+ Network purpleledger-store-checks_targets Created 
+ Container purpleledger-store-checks-internal-fixture-1 Created 
+ Container purpleledger-store-checks-catalog-fixture-1 Created 
+ Container purpleledger-store-checks-store-control-1 Creating 
+ Container purpleledger-store-checks-store-vulnerable-1 Creating 
+ Container purpleledger-store-checks-store-control-1 Created 
+ Container purpleledger-store-checks-store-vulnerable-1 Created 
+ Container purpleledger-store-checks-internal-fixture-1 Starting 
+ Container purpleledger-store-checks-catalog-fixture-1 Starting 
+ Container purpleledger-store-checks-internal-fixture-1 Started 
+ Container purpleledger-store-checks-internal-fixture-1 Waiting 
+ Container purpleledger-store-checks-catalog-fixture-1 Started 
+ Container purpleledger-store-checks-catalog-fixture-1 Waiting 
+ Container purpleledger-store-checks-internal-fixture-1 Healthy 
+ Container purpleledger-store-checks-catalog-fixture-1 Healthy 
+ Container purpleledger-store-checks-store-vulnerable-1 Starting 
+ Container purpleledger-store-checks-store-control-1 Starting 
+ Container purpleledger-store-checks-store-vulnerable-1 Started 
+ Container purpleledger-store-checks-store-control-1 Started 
+ Container purpleledger-store-checks-internal-fixture-1 Waiting 
+ Container purpleledger-store-checks-store-vulnerable-1 Waiting 
+ Container purpleledger-store-checks-store-control-1 Waiting 
+ Container purpleledger-store-checks-catalog-fixture-1 Waiting 
+ Container purpleledger-store-checks-catalog-fixture-1 Healthy 
+ Container purpleledger-store-checks-internal-fixture-1 Healthy 
+ Container purpleledger-store-checks-store-control-1 Healthy 
+ Container purpleledger-store-checks-store-vulnerable-1 Healthy 
+ Container purpleledger-store-checks-checks-run-8e616a566cec Creating 
+ Container purpleledger-store-checks-checks-run-8e616a566cec Created 
+test_baseline_parity (test_benchmark.PairedBenchmark.test_baseline_parity) ... ok
+test_cross_origin_mutation_denied (test_benchmark.PairedBenchmark.test_cross_origin_mutation_denied) ... ok
+test_exercise_correlation_header (test_benchmark.PairedBenchmark.test_exercise_correlation_header) ... ok
+test_normal_storefront_form_journey (test_benchmark.PairedBenchmark.test_normal_storefront_form_journey) ... ok
+test_v01_sql_injection_paired_read_only_catalog (test_benchmark.PairedBenchmark.test_v01_sql_injection_paired_read_only_catalog) ... ok
+test_v02_reflected_script_markup_and_control (test_benchmark.PairedBenchmark.test_v02_reflected_script_markup_and_control) ... ok
+test_v03_login_session_rotation (test_benchmark.PairedBenchmark.test_v03_login_session_rotation) ... ok
+test_v04_server_side_preview_private_fixture (test_benchmark.PairedBenchmark.test_v04_server_side_preview_private_fixture) ... ok
+test_v05_order_ownership (test_benchmark.PairedBenchmark.test_v05_order_ownership) ... ok
+test_v06_price_authority (test_benchmark.PairedBenchmark.test_v06_price_authority) ... ok
+test_v07_state_transition (test_benchmark.PairedBenchmark.test_v07_state_transition) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.556s
+
+OK

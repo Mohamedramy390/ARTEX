@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!assistant.py
+!test_assistant.py
+!ai_lab/Dockerfile
+!ai_lab/server.py
+!service.py
+!mobile_lab/Dockerfile
+!mobile_lab/server.py

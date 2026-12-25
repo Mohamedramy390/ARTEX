@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "source": "mock-cnc419-grc",
+  "generated_at": "2026-12-25T10:00:00Z",
+  "assets": [
+    {
+      "asset_id": "pl-store-vulnerable",
+      "name": "PurpleLedger Store (Synthetic Lab Target)",
+      "ip_or_url": "http://172.27.0.3:8000",
+      "criticality_tier": "critical",
+      "mtd_minutes": 30,
+      "rpo_minutes": 5,
+      "applicable_standards": [
+        "PCI-DSS",
+        "ISO/IEC 27001",
+        "Egypt PDPL (Law No. 151 of 2020)"
+      ],
+      "owner": "synthetic-commerce-team",
+      "notes": "Primary active CNC 418 synthetic evaluation target."
+    },
+    {
+      "asset_id": "pl-mobile-api",
+      "name": "PurpleLedger Mobile Backend API (Domain 4)",
+      "ip_or_url": "http://172.27.0.6:8002",
+      "criticality_tier": "high",
+      "mtd_minutes": 60,
+      "rpo_minutes": 15,
+      "applicable_standards": [
+        "PCI-DSS",
+        "NIST SP 800-53",
+        "GDPR"
+      ],
+      "owner": "synthetic-mobile-team",
+      "notes": "Active Domain 4 Mobile Backend API lab (/control/* hardened control + /v1/mobile/* vulnerable variants)."
+    },
+    {
+      "asset_id": "pl-ai-assistant",
+      "name": "PurpleLedger AI Support Assistant (Domain 3)",
+      "ip_or_url": "http://172.27.0.5:8001",
+      "criticality_tier": "high",
+      "mtd_minutes": 120,
+      "rpo_minutes": 30,
+      "applicable_standards": [
+        "ISO/IEC 42001",
+        "ISO/IEC 27001",
+        "Egypt PDPL (Law No. 151 of 2020)"
+      ],
+      "owner": "synthetic-ai-team",
+      "notes": "Active Domain 3 LLM/ML lab (/control/v1/help hardened control + /v1/* vulnerable variants)."
+    },
+    {
+      "asset_id": "pl-docs-portal-low",
+      "name": "Synthetic Public Documentation Portal",
+      "ip_or_url": "http://172.27.0.20:8000/docs",
+      "criticality_tier": "low",
+      "mtd_minutes": 1440,
+      "rpo_minutes": 240,
+      "applicable_standards": [
+        "ISO/IEC 27001"
+      ],
+      "owner": "synthetic-docs-team",
+      "notes": "Low-criticality baseline asset to demonstrate risk-based prioritization."
+    }
+  ]
+}

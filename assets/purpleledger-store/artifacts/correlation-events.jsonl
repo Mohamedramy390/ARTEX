@@ -1,0 +1,2 @@
+{"event": "http_request", "timestamp": "2026-12-20T21:36:47.354943+00:00", "asset_id": "pl-store-control", "exercise_run_id": "PL-FIXTURE-01", "method": "GET", "path": "/api/catalog", "status": 200, "duration_ms": 0.32}
+{"event": "http_request", "timestamp": "2026-12-20T21:36:47.354010+00:00", "asset_id": "pl-store-vulnerable", "exercise_run_id": "PL-FIXTURE-01", "method": "GET", "path": "/api/catalog", "status": 200, "duration_ms": 0.35}

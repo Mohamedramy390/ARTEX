@@ -1503,6 +1503,9 @@ func (b *DockerBackend) ensureTaskStateCapture(ctx context.Context, tc *taskCont
 		if b.cfg.ADBSerial != "" {
 			proxyEnv = append(proxyEnv, EnvADBSerial+"="+b.cfg.ADBSerial)
 		}
+		if runID := strings.TrimSpace(os.Getenv(EnvExerciseRunID)); runID != "" {
+			proxyEnv = append(proxyEnv, EnvExerciseRunID+"="+runID)
+		}
 		if tc.capture {
 			proxyEnv = append(proxyEnv,
 				EnvCaptureUpstream+"="+b.cfg.CaptureUpstream,
@@ -1560,6 +1563,15 @@ func (b *DockerBackend) ensureTaskStateCapture(ctx context.Context, tc *taskCont
 			if err := b.connectNetwork(ctx, b.cfg.CaptureNet, pid); err != nil {
 				b.removeContainer(ctx, pid)
 				return nil, err
+			}
+		}
+		// Optional operator-configured internal Docker target networks
+		// (e.g. ARTEX_EXTRA_EGRESS_NETS=purpleledger-target) so every new
+		// per-task egress proxy can reach isolated lab targets automatically.
+		for _, extraNet := range ParseCSV(os.Getenv("ARTEX_EXTRA_EGRESS_NETS")) {
+			if err := b.connectNetwork(ctx, extraNet, pid); err != nil {
+				b.removeContainer(ctx, pid)
+				return nil, fmt.Errorf("connect extra egress net %s: %w", extraNet, err)
 			}
 		}
 		if err := b.startContainer(ctx, pid); err != nil {

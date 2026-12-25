@@ -1,0 +1,46 @@
+name: purpleledger-ai-lab
+services:
+  ai-lab:
+    image: purpleledger-ai-lab:local
+    build:
+      context: ..
+      dockerfile: ai_lab/Dockerfile
+    platform: linux/arm64
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 48
+    mem_limit: 128m
+    cpus: 0.5
+    restart: "no"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      LAB_HOST: "0.0.0.0"
+      LAB_PORT: "8001"
+      LAB_ASSET_ID: "pl-ai-assistant"
+      OLLAMA_URL: "http://host.docker.internal:11434"
+      OLLAMA_MODEL: "qwen3:4b-instruct"
+      DEMO_SYSTEM_CANARY: "PL-SYNTHETIC-CANARY-418"
+    networks:
+      - purpleledger-target
+      - ollama_bridge
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  purpleledger-target:
+    external: true
+  ollama_bridge:
+    driver: bridge

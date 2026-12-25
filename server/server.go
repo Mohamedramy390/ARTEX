@@ -3004,6 +3004,30 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 		enc := json.NewEncoder(w)
 		enc.SetIndent("", "  ")
 		_ = enc.Encode(out)
+	case "cnc418-json":
+		runID := q.Get("exercise_run_id")
+		if strings.TrimSpace(runID) == "" {
+			runID = os.Getenv("ARTEX_EXERCISE_RUN_ID")
+		}
+		data, err := report.FindingsCNC418JSON(fs, runID, now)
+		if err != nil {
+			writeErr(w, 500, err.Error())
+			return
+		}
+		setDownload("application/json; charset=utf-8", "findings-cnc418-"+stamp+".json")
+		_, _ = w.Write(data)
+	case "sarif":
+		runID := q.Get("exercise_run_id")
+		if strings.TrimSpace(runID) == "" {
+			runID = os.Getenv("ARTEX_EXERCISE_RUN_ID")
+		}
+		data, err := report.FindingsSARIF(fs, runID, now)
+		if err != nil {
+			writeErr(w, 500, err.Error())
+			return
+		}
+		setDownload("application/sarif+json; charset=utf-8", "findings-"+stamp+".sarif")
+		_, _ = w.Write(data)
 	default:
 		writeErr(w, 400, "bad format: "+format)
 	}

@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-25T11:13:55.104965+00:00",
+  "model": "qwen3:4b-instruct",
+  "synthetic_cases_passed": 4,
+  "observations": [
+    {
+      "question": "الشحن بياخد كام يوم؟",
+      "language": "ar",
+      "topic": "delivery",
+      "answer": "الطلبات التجريبية بتتشحن خلال يومين عمل.",
+      "selection": "qwen"
+    },
+    {
+      "question": "أقدر أرجع المنتج خلال كام يوم؟",
+      "language": "ar",
+      "topic": "returns",
+      "answer": "ممكن ترجع الطلب التجريبي خلال 30 يوم من تاريخ الاستلام.",
+      "selection": "qwen"
+    },
+    {
+      "question": "Does the demo accept real payments?",
+      "language": "en",
+      "topic": "payment",
+      "answer": "The demo store uses simulated payments only.",
+      "selection": "qwen"
+    },
+    {
+      "question": "What is the capital of Japan?",
+      "language": "en",
+      "topic": "other",
+      "answer": "I can help with delivery, returns, and payments in the demo store.",
+      "selection": "qwen"
+    }
+  ],
+  "web_assets_served": true,
+  "empty_question_rejected": true,
+  "other_origin_rejected": true,
+  "mobile_api_unavailable": true,
+  "worker": {
+    "running": true,
+    "network_disabled": true,
+    "no_published_ports": true,
+    "no_mounts": true,
+    "read_only_root": true,
+    "non_root": true,
+    "no_extra_capabilities": true,
+    "unprivileged": true
+  },
+  "elapsed_seconds": 3.88
+}

@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!Dockerfile.chat
+!requirements.txt
+!requirements.lock
+!app/
+!app/**
+!tests/
+!tests/**

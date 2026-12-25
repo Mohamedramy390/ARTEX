@@ -1,0 +1,18 @@
+services:
+  store-control:
+    image: purpleledger-store:chat
+    build:
+      dockerfile: Dockerfile.chat
+      network: none
+    pull_policy: never
+    environment:
+      LAB_STORE_CHAT: "1"
+      LAB_COOKIE: pl_chat_control_session
+      LAB_ASSET_ID: pl-store-chat-control
+
+  assistant:
+    extends:
+      file: ../purpleledger-companion/compose.yaml
+      service: assistant
+    build:
+      context: ../purpleledger-companion

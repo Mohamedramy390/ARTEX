@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">Catalog services</p><h1>Product preview</h1>
+<p>Preview a product note or import a product description from the catalog integration.</p>
+<div class="two-columns">
+  <section class="card">
+    <h2>Preview a note</h2>
+    <form action="/preview" method="get" class="form-stack">
+      <label for="message">Product note</label>
+      <textarea name="message" id="message" maxlength="512" rows="4" placeholder="Example: Gift wrapping available">{{ message }}</textarea>
+      <button type="submit" class="button primary">Preview note</button>
+    </form>
+    <h3>Note preview</h3><div class="note-preview" id="note-preview">{{ display_message }}</div>
+  </section>
+  <section class="card">
+    <h2>Import a preview</h2>
+    <form action="/preview/import" method="post" class="form-stack">
+      <label for="url">Catalog preview URL</label>
+      <input id="url" name="url" type="url" value="{{ public_preview }}" maxlength="256" required>
+      <button class="button primary" type="submit">Import</button>
+    </form>
+    {% if preview_record is defined %}<h3>Imported record</h3><pre class="record">{{ preview_record|tojson(indent=2) }}</pre>{% endif %}
+  </section>
+</div>
+{% endblock %}

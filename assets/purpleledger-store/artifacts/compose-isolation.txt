@@ -1,0 +1,21 @@
+catalog-fixture ['fixtures'] 10001:10001 ['no-new-privileges:true']
+checks ['targets'] 10001:10001 ['no-new-privileges:true']
+internal-fixture ['fixtures'] 10001:10001 ['no-new-privileges:true']
+store-control ['fixtures', 'targets'] 10001:10001 ['no-new-privileges:true']
+store-vulnerable ['fixtures', 'targets'] 10001:10001 ['no-new-privileges:true']
+purpleledger-store_targets internal=true
+purpleledger-store_fixtures internal=true
+/purpleledger-store-catalog-fixture-1 privileged=false ports=map[] mounts=
+/purpleledger-store-internal-fixture-1 privileged=false ports=map[] mounts=
+/purpleledger-store-store-control-1 privileged=false ports=map[] mounts=volume:/data 
+/purpleledger-store-store-vulnerable-1 privileged=false ports=map[] mounts=volume:/data 
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+eth1	000013AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+eth0	000014AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+
+seeded orders 3
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+eth1	000013AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+eth0	000014AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+
+seeded orders 3

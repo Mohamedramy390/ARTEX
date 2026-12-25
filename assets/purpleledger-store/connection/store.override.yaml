@@ -1,0 +1,11 @@
+# Only the vulnerable website gains an additional internal interface.
+services:
+  store-vulnerable:
+    networks:
+      targets: {}
+      fixtures: {}
+      target_link: {}
+networks:
+  target_link:
+    external: true
+    name: purpleledger-vulnerable-link

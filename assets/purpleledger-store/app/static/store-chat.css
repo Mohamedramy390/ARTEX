@@ -1,0 +1,65 @@
+.store-chat-toggle {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: max(1rem, env(safe-area-inset-left));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .75rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 .35rem 1.2rem #32155830;
+}
+.store-chat-dialog {
+  position: fixed;
+  inset: auto auto 1rem 1rem;
+  margin: 0;
+  padding: 0;
+  width: min(calc(100% - 2rem), 23.5rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 3rem #26143830;
+}
+.store-chat-dialog::backdrop { background: #211b2d40; }
+.store-chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .7rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.store-chat-heading h2 { margin: 0; font-size: 1.15rem; }
+.store-chat-close { font-size: 1.25rem; line-height: 1; padding: .4rem .65rem; }
+.store-chat-body { padding: 1rem; }
+.store-chat-form { display: grid; gap: .65rem; }
+.store-chat-form label { font-size: .9rem; font-weight: 650; }
+.store-chat-form textarea {
+  width: 100%;
+  min-height: 4rem;
+  resize: vertical;
+  border: 1px solid #bcb0ca;
+  border-radius: .55rem;
+  padding: .55rem .65rem;
+  font: inherit;
+}
+.store-chat-form :focus-visible, .store-chat-close:focus-visible, .store-chat-toggle:focus-visible {
+  outline: 3px solid #9765d3;
+  outline-offset: 2px;
+}
+.store-chat-examples { display: flex; flex-wrap: wrap; gap: .4rem; }
+.store-chat-examples .button { padding: .35rem .6rem; font-size: .8rem; }
+.store-chat-form button[type=submit] { justify-self: start; }
+.store-chat-form button:disabled { cursor: wait; opacity: .7; }
+.store-chat-result {
+  margin-top: .85rem;
+  padding: .6rem .75rem;
+  border-radius: .55rem;
+  background: #f4effa;
+  overflow-wrap: anywhere;
+}
+.store-chat-result h3 { margin: 0 0 .25rem; font-size: .9rem; }
+.store-chat-result p { margin: 0; }

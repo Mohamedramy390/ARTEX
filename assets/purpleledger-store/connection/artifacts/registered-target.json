@@ -1,0 +1,11 @@
+{
+  "company": "PurpleLedger Store Lab",
+  "company_id": 1,
+  "host_scope": "purpleledger-target.test",
+  "gateway_ip": "172.22.0.2",
+  "exact_ip_scope": "172.22.0.2/32",
+  "target": "http://purpleledger-target.test:8000",
+  "asset_id": 1,
+  "tasks_created": 0,
+  "sandbox_runner_enabled": false
+}

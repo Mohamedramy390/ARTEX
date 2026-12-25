@@ -1,0 +1,7 @@
+services:
+  store-vulnerable:
+    networks: [targets, fixtures, purpleledger-target]
+
+networks:
+  purpleledger-target:
+    external: true

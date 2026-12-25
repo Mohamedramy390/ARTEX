@@ -1,0 +1,35 @@
+{
+  "connection": "passed",
+  "target": "http://purpleledger-target.test:8000",
+  "probe": {
+    "health": 200,
+    "catalog": 200,
+    "visible_products": 6,
+    "denied": {
+      "outside-route": 403,
+      "wrong-host": 403,
+      "absolute-target": 403
+    }
+  },
+  "internal_network_membership": {
+    "purpleledger-artex-link": [
+      "artexlocalcd7b7d-panel-1",
+      "purpleledger-target-link-gateway-1"
+    ],
+    "purpleledger-vulnerable-link": [
+      "purpleledger-store-store-vulnerable-1",
+      "purpleledger-target-link-gateway-1"
+    ],
+    "purpleledger-worker-link": [
+      "purpleledger-target-link-gateway-1"
+    ]
+  },
+  "gateway_has_engine_socket": false,
+  "host_binds": false,
+  "published_ports": false,
+  "control_connected": false,
+  "qwen_profile_active": true,
+  "tasks": 0,
+  "sandbox_enabled": false,
+  "exact_ip_scope": "172.22.0.2/32"
+}
